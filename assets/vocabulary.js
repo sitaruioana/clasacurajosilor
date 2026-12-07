@@ -85,9 +85,8 @@ vocabVerify=function(){
   }
   const earned=vocabAward(ids);const score=$('#score');if(score)score.innerHTML+=vocabRewardMessage(earned);
 };
-// Existing classroom sequence: graniță was learned in first grade.
-// Keep data indices stable for exercises, saved points and sentence hints.
-const vocabInitialOrder = new Map(['graniță',...VOCAB.slice(0,23).map(v=>v[0])].map((word,i)=>[word,i]));
+// Ordenarea inițială a cuvintelor rămase în vocabular.
+const vocabInitialOrder = new Map(VOCAB.map((v,i)=>[v[0],i]));
 const vocabDates = new Map();
 const vocabLessons = new Map();
 function vocabApplyReleases() {
@@ -123,7 +122,7 @@ function vocabModel() {
   return m;
 }
 // Familiar classroom words get a modest preference when repeats are needed.
-const vocabCommon = new Set(['opinie','mâhnit','sfios','patrie','vitală','îndemn','taină','bănuială','a isprăvi','a pomeni','graniță']);
+const vocabCommon = new Set(['opinie','sfios','vitală','bănuială','a isprăvi','a pomeni']);
 function vocabWeight(i) {
   const date=vocabDates.get(i)||Date.parse(VOCAB[i][4])||0;
   const familiar=vocabCommon.has(VOCAB[i][0])?2.5:1;
@@ -244,9 +243,6 @@ const VOCAB_BONUS = {
   'înmiresmată':['aromată','înghețată'],
   'a cuteza':['a avea curaj','a ateriza'],
   'impozant':['grandios','elefant'],
-  'ghidus':['poznaș','cărăbuș'],
-  'feroce':['crud','voce'],
-  'mâhnit':['supărat','biscuit'],
   'sfios':['rușinos','pufos'],
   'vitală':['necesară','portocală','neesențială'],
   'fertil':['productiv','crocodil'],

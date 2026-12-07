@@ -160,56 +160,8 @@ function renderPunct(level,idx){if(!level)return view(`<div class="hero"><h2>�
 let toolbar=level==='easy'?`<div class="toolbar"><span class="muted">Semnul ales:</span>${['.',',','?','!',':','—'].map(m=>`<button class="tool ${state.tool===m?'active':''}" onclick="setTool('${m}')">${m}</button>`).join('')}<button class="tool" onclick="setTool('')">Șterge</button></div><p class="notice">Alege un semn de mai sus, apoi apasă pe căsuța din text.</p>`:`<p class="notice">Unele semne sunt corecte. Apasă doar pe cele care nu au ce căuta acolo. Apasă din nou pentru a anula tăierea.</p>`;
 view(`<div class="hero"><div class="section-label">${level==='easy'?'Nivel simplu':'Nivel dificil'}</div><h2>${esc(name)}</h2></div><div class="panel">${toolbar}<div class="punct-text">${parts}</div>${actions()}</div>`)}function setTool(m){state.tool=m;saveProgress();document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('active',x.textContent===m))}function fillPunct(id){diplomaReadyFor='';if(!state.tool){alert('Alege mai întâi semnul din bara de sus.');return}state[key(id)]=state.tool;saveProgress();let el=document.querySelector(`[data-id="${id}"]`);el.textContent=state.tool||'□';el.dataset.value=state.tool;el.classList.toggle('filled',!!state.tool);el.classList.remove('good','bad');$('#score').innerHTML=''}function cutPunct(id){diplomaReadyFor='';state[key(id)]=val(id)==='cut'?'keep':'cut';saveProgress();let el=document.querySelector(`[data-id="${id}"]`);el.classList.toggle('cut',val(id)==='cut');el.dataset.value=val(id);el.classList.remove('good','bad');$('#score').innerHTML=''}
 
-const VOCAB=[
-['tandră','blândă','aspră','Bunica i-a vorbit cu o voce ___ .'],
-['înmiresmată','parfumată','urât mirositoare','Grădina era ___ de florile de primăvară.'],
-['opinie','remarcă','','Fiecare elev și-a exprimat propria ___ despre poveste.'],
-['a cuteza','a îndrăzni','a se teme','Nu credea că va ___ să vorbească în fața tuturor.'],
-['a prevesti','a anunța','','Norii negri păreau ___ sosirea furtunii.'],
-['impozant','măiestuos','modest','Castelul ___ se vedea de departe.'],
-['ghidus','năzdrăvan','cuminte','Un iepuraș ___ se ascundea după tufă.'],
-['feroce','sălbatic','blând','În poveste apărea un animal ___ .'],
-['mâhnit','trist','vesel','Copilul era ___ după plecarea prietenului.'],
-['sfios','timid','îndrăzneț','Băiatul ___ a salutat în șoaptă.'],
-['patrie','țară','','Își iubea ___ și locurile natale.'],
-['vitală','esențială','neînsemnată','Apa este ___ pentru viața plantelor.'],
-['fertil','roditor','neroditor','Pământul ___ dă recolte bogate.'],
-['a pizmui','a invidia','a admira','Nu este bine ___ reușita altuia.'],
-['îndemn','sfat','','Bunicul i-a dat un ___ înțelept.'],
-['a făgădui','a promite','a-și încălca promisiunea','I-a spus că va ___ să se întoarcă.'],
-['a consola','a mângâia','a întrista','Prietenii au încercat ___ copilul supărat.'],
-['taină','secret','','A aflat o ___ bine păstrată.'],
-['bănuială','suspiciune','','Avea o ___ despre cine deschisese ușa.'],
-['a isprăvi','a termina','','Trebuie să ___ tema înainte de joacă.'],
-['căldare','găleată','','A umplut o ___ cu apă.'],
-['taman','tocmai','','A sosit ___ când începea spectacolul.'],
-['a pomeni','a menționa','','A uitat să ___ numele colegului.']
-];
-const VOCAB_GAPS=[
-['Bunica a mângâiat-o cu o voce ___ .','tandră'],
-['În grădină plutea o mireasmă; întreaga curte era ___ .','înmiresmată'],
-['Am ascultat cu atenție ___ colegului meu.','opinia|opinie'],
-['A ___ să urce pe scenă, deși avea emoții.','cutezat'],
-['Norii întunecați păreau să ___ furtuna.','prevestească'],
-['La marginea orașului se înălța un castel ___ .','impozant'],
-['Iepurașul ___ a ascuns morcovul după copac.','ghiduș'],
-['Leul ___ își apăra puii.','feroce'],
-['Andrei era ___ fiindcă prietenul său plecase.','mâhnit'],
-['Copilul ___ a răspuns cu glas încet.','sfios'],
-['România este ___ noastră.','patria'],
-['Apa este ___ pentru toate viețuitoarele.','vitală'],
-['Pe un pământ ___ cresc multe plante.','fertil'],
-['Nu este frumos să ___ succesul colegului.','pizmuiești'],
-['Am urmat ___ bunicii.','îndemnul'],
-['A ___ că își va ajuta prietenul.','făgăduit'],
-['Mama a încercat să îl ___ pe copil.','consoleze'],
-['Bunicul ne-a dezvăluit o ___ veche.','taină'],
-['Aveam o ___ că cineva pregătise o surpriză.','bănuială'],
-['Am reușit să ___ toate sarcinile.','isprăvesc|ispravi'],
-['A adus o ___ cu apă din curte.','căldare'],
-['Am ajuns ___ la timp.','taman'],
-['În poveste, autorul a uitat să ___ orașul.','pomenească']
-];
+const VOCAB=[["tandră","blândă","aspră","Bunica i-a vorbit cu o voce ___ ."],["înmiresmată","parfumată","urât mirositoare","Grădina era ___ de florile de primăvară."],["opinie","remarcă","","Fiecare elev și-a exprimat propria ___ despre poveste."],["a cuteza","a îndrăzni","a se teme","Nu credea că va ___ să vorbească în fața tuturor."],["a prevesti","a anunța","","Norii negri păreau ___ sosirea furtunii."],["impozant","măiestuos","modest","Castelul ___ se vedea de departe."],["sfios","timid","îndrăzneț","Băiatul ___ a salutat în șoaptă."],["vitală","esențială","neînsemnată","Apa este ___ pentru viața plantelor."],["fertil","roditor","neroditor","Pământul ___ dă recolte bogate."],["a pizmui","a invidia","a admira","Nu este bine ___ reușita altuia."],["a făgădui","a promite","a-și încălca promisiunea","I-a spus că va ___ să se întoarcă."],["a consola","a mângâia","a întrista","Prietenii au încercat ___ copilul supărat."],["bănuială","suspiciune","","Avea o ___ despre cine deschisese ușa."],["a isprăvi","a termina","","Trebuie să ___ tema înainte de joacă."],["căldare","găleată","","A umplut o ___ cu apă."],["taman","tocmai","","A sosit ___ când începea spectacolul."],["a pomeni","a menționa","","A uitat să ___ numele colegului."]];
+const VOCAB_GAPS=[["Bunica a mângâiat-o cu o voce ___ .","tandră"],["În grădină plutea o mireasmă; întreaga curte era ___ .","înmiresmată"],["Am ascultat cu atenție ___ colegului meu.","opinia|opinie"],["A ___ să urce pe scenă, deși avea emoții.","cutezat"],["Norii întunecați păreau să ___ furtuna.","prevestească"],["La marginea orașului se înălța un castel ___ .","impozant"],["Copilul ___ a răspuns cu glas încet.","sfios"],["Apa este ___ pentru toate viețuitoarele.","vitală"],["Pe un pământ ___ cresc multe plante.","fertil"],["Nu este frumos să ___ succesul colegului.","pizmuiești"],["A ___ că își va ajuta prietenul.","făgăduit"],["Mama a încercat să îl ___ pe copil.","consoleze"],["Aveam o ___ că cineva pregătise o surpriză.","bănuială"],["Am reușit să ___ toate sarcinile.","isprăvesc|ispravi"],["A adus o ___ cu apă din curte.","căldare"],["Am ajuns ___ la timp.","taman"],["În poveste, autorul a uitat să ___ orașul.","pomenească"]];
 function vinput(i,answer){return `<input class="entry" style="min-width:165px;max-width:260px" data-id="${i}" data-answer="${esc(answer)}" value="${esc(val(i))}" oninput="setval('${i}',this.value)" placeholder="Scrie aici" autocomplete="off">`}
 function vocabVerify(){let els=[...document.querySelectorAll('[data-answer]')],good=0;els.forEach(el=>{let a=el.dataset.answer.split('|').map(norm),v=norm(el.value);let ok=a.includes(v);good+=ok?1:0;el.classList.toggle('good',ok);el.classList.toggle('bad',!ok)});$('#score').innerHTML=`<div class="result">${good} din ${els.length} răspunsuri corecte. ${good===els.length&&els.length?'Excelent! 🌟':'Mai încearcă! Poți modifica răspunsurile.'}</div>`+(good===els.length&&els.length?certificateUnlock():'')}
 function vocabActions(){return `<div class="row" style="margin-top:18px"><button class="btn" onclick="vocabVerify()">✓ Verifică</button><button class="btn alt" onclick="resetTask()">↺ Reîncearcă</button></div><div id="score" aria-live="polite"></div>`}
@@ -272,4 +224,4 @@ window.addEventListener('afterprint',()=>document.body.classList.remove('science
 
 // Păstrăm selecțiile la navigare doar în interiorul exercițiului curent.
 route=routeFromPath();state=loadProgress();render();document.addEventListener('change',saveProgress);
-</script><div id="diploma-overlay" role="dialog" aria-modal="true" aria-label="Diplomă"><div class="diploma-actions"><button class="btn alt" onclick="closeDiploma()">✕ Închide</button><button class="btn" onclick="window.print()">🖨️ Salvează ca PDF / Printează</button></div><div class="diploma-sheet" id="diploma-sheet"></div></div><div id="science-print"></div><script src="/clasacurajosilor/assets/vocabulary-additions.js?v=20261207-cuvinte"></script><script src="/clasacurajosilor/assets/vocabulary.js?v=20261128-adjective-variate"></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "306078e58e96445e8062e980c9b01510"}'></script><!-- End Cloudflare Web Analytics --></body></html>
+</script><div id="diploma-overlay" role="dialog" aria-modal="true" aria-label="Diplomă"><div class="diploma-actions"><button class="btn alt" onclick="closeDiploma()">✕ Închide</button><button class="btn" onclick="window.print()">🖨️ Salvează ca PDF / Printează</button></div><div class="diploma-sheet" id="diploma-sheet"></div></div><div id="science-print"></div><script src="/clasacurajosilor/assets/vocabulary-additions.js?v=20261207-lista-actualizata"></script><script src="/clasacurajosilor/assets/vocabulary.js?v=20261207-lista-actualizata"></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "306078e58e96445e8062e980c9b01510"}'></script><!-- End Cloudflare Web Analytics --></body></html>
