@@ -251,6 +251,138 @@ function adjectiveSentenceRender(){const m=adjectiveStore(),series=Math.max(0,Ma
 const adjectiveSentencePrevious=speechRender;
 speechRender=function(){if(route[2]==='adjectiv'&&route[3]==='propozitie')return adjectiveSentenceRender();return adjectiveSentencePrevious();};
 
+
+/* Substantivul: exemple adaptate la vocabularul actual al clasei. */
+const nvNouns=[
+ ['savantul','savanții','masculin','savant','savanți'],
+ ['partizanul','partizanii','masculin','partizan','partizani'],
+ ['codrul','codrii','masculin','codru','codri'],
+ ['huceagul','huceagurile','neutru','huceag','huceaguri'],
+ ['bazinul','bazinele','neutru','bazin','bazine'],
+ ['duna','dunele','feminin','dună','dune'],
+ ['lunca','luncile','feminin','luncă','lunci'],
+ ['unda','undele','feminin','undă','unde'],
+ ['clima','climele','feminin','climă','clime'],
+ ['firimitura','firimiturile','feminin','firimitură','firimituri']
+];
+const nvOther=['sprinten','murmură','cristalină','îngăimă','răvășit','clasifică','zburdalnice','chibzuiește','frivolă','îndesat','cuviincios','meticulos','arogant','contaminată','alterată','propice','sprinteni','zburdalnică','îmbie','scornește','buclucaș','răspândește','etern','bondoc'];
+NOUN_SORT.splice(0,NOUN_SORT.length,...Array.from({length:24},(_,i)=>{
+ const nums=[2,3,4,3][i%4],out=[];
+ for(let j=0;j<nums;j++){let n=nvNouns[(i*3+j*3)%nvNouns.length];out.push([j%2?n[1]:n[0],'substantiv']);}
+ for(let j=nums;j<6;j++)out.push([nvOther[(i*5+j*3)%nvOther.length],'alt']);
+ return out;
+}).flat());
+NOUN_COLORS.splice(0,NOUN_COLORS.length,...Array.from({length:24},(_,i)=>Array.from({length:6},(_,j)=>{
+ let n=nvNouns[(i*3+j*3)%nvNouns.length], plural=(i+j+(i%3===0?1:0))%2===0;
+ return [n[plural?1:0],plural?'plural':'singular'];
+})).flat());
+const nvIntruders=[
+ ['substantiv',['duna','savantul','codrul','sprinten'],'sprinten'],
+ ['substantiv',['cristalină','huceagul','unda','bazinul'],'cristalină'],
+ ['substantiv',['lunca','frivolă','partizanul','clima'],'frivolă'],
+ ['substantiv',['firimitura','codrul','răvășit','duna'],'răvășit'],
+ ['substantiv',['savantul','buclucaș','huceagul','lunca'],'buclucaș'],
+ ['substantiv',['meticulos','bazinul','unda','duna'],'meticulos'],
+ ['substantiv',['partizanul','clima','cuviincios','codrul'],'cuviincios'],
+ ['substantiv',['savantul','firimitura','lunca','arogant'],'arogant'],
+ ['gen',['savantul','partizanul','codrul','duna'],'duna'],
+ ['gen',['unda','lunca','firimitura','savantul'],'savantul'],
+ ['gen',['partizanul','clima','codrul','savantul'],'clima'],
+ ['gen',['lunca','duna','partizanul','unda'],'partizanul'],
+ ['gen',['codrul','savantul','firimitura','partizanul'],'firimitura'],
+ ['gen',['clima','lunca','duna','codrul'],'codrul'],
+ ['gen',['partizanul','unda','savantul','codrul'],'unda'],
+ ['gen',['firimitura','savantul','lunca','duna'],'savantul'],
+ ['număr',['dunele','codrii','savantul','undele'],'savantul'],
+ ['număr',['lunca','partizanul','firimitura','bazinele'],'bazinele'],
+ ['număr',['savanții','huceagurile','climele','duna'],'duna'],
+ ['număr',['bazinul','unda','codrul','partizanii'],'partizanii'],
+ ['număr',['firimiturile','luncile','clima','dunele'],'clima'],
+ ['număr',['savantul','huceagul','codrii','bazinul'],'codrii'],
+ ['număr',['undele','duna','savanții','bazinele'],'duna'],
+ ['număr',['codrul','lunca','partizanul','firimiturile'],'firimiturile']
+];
+NOUN_INTRUDERS.splice(0,NOUN_INTRUDERS.length,...nvIntruders.map(([kind,words,answer])=>({kind,words,answer})));
+const nvDrawers=[
+ ['Savantul','savantul','savantului'],['Copilul','copilul','copilului'],
+ ['Partizanul','partizanul','partizanului']
+];
+const nvDrawings=[
+ ['duna','aurie'],['lunca','înverzită'],['codrul','des'],['huceagul','des'],
+ ['bazinul','adânc'],['unda','strălucitoare'],['firimitura','mică'],['clima','uscată']
+];
+NOUN_SENTENCES.splice(0,NOUN_SENTENCES.length,...Array.from({length:24},(_,i)=>{
+ const [sub,subLow,gen]=nvDrawers[Math.floor(i/8)], [obj,adj]=nvDrawings[i%8];
+ return [
+  ['În caiet, '+subLow+' a desenat '+obj+' '+adj+'.',['caiet',subLow,obj]],
+  ['La școală, '+subLow+' a vorbit despre '+obj+' '+adj+'.',['școală',subLow,obj]],
+  [sub+' a arătat desenul cu '+obj+' '+adj+' colegilor. ',[sub,'desenul',obj,'colegilor']]
+ ];
+}).flat());
+const nvTexts=[
+ ['Savantul și copilul au urmărit o undă pe lac, lângă lunca verde. După ploaie, o carte rămăsese pe bancă.',
+  [['savantul','ființă'],['undă','lucru'],['ploaie','fenomen al naturii'],['copilul','ființă'],['lunca','lucru'],['carte','lucru']]],
+ ['În luncă, partizanul privea duna și codrul. Furtuna a adus ploaie, iar pe bancă a rămas o hartă.',
+  [['duna','lucru'],['furtuna','fenomen al naturii'],['partizanul','ființă'],['codrul','lucru'],['ploaie','fenomen al naturii'],['hartă','lucru']]],
+ ['Savantul și bunica au pus o firimitură pe masă. Dincolo de fereastră se vedeau un huceag și un bazin, iar vântul mișca frunzele.',
+  [['firimitură','lucru'],['bunica','ființă'],['huceag','lucru'],['vântul','fenomen al naturii'],['savantul','ființă'],['bazin','lucru']]],
+ ['Copilul a desenat o dună, o luncă și un codru pe o foaie. În desen, ninsoarea acoperă poteca, iar soarele luminează munții.',
+  [['luncă','lucru'],['copilul','ființă'],['ninsoarea','fenomen al naturii'],['dună','lucru'],['foaie','lucru'],['codru','lucru']]]
+];
+SPEECH_NOUNS.splice(0,SPEECH_NOUNS.length,...nvTexts.flatMap(x=>x[1]));
+SPEECH_NOUN_TEXTS.splice(0,SPEECH_NOUN_TEXTS.length,...nvTexts.map(x=>x[0]));
+SPEECH_PLURAL.splice(0,SPEECH_PLURAL.length,...[
+ ['savant','savanți'],['partizan','partizani'],['codru','codri'],['huceag','huceaguri'],
+ ['bazin','bazine'],['dună','dune'],['luncă','lunci'],['undă','unde'],
+ ['climă','clime'],['firimitură','firimituri'],['floare','flori'],['copac','copaci'],
+ ['carte','cărți'],['caiet','caiete'],['creion','creioane'],['pisică','pisici'],
+ ['vrabie','vrăbii'],['farfurie','farfurii'],['cochilie','cochilii'],['pai','paie'],
+ ['os','oase'],['ou','ouă'],['om','oameni'],['copil','copii']
+]);
+NOUN_GENDER.splice(0,NOUN_GENDER.length,...Array.from({length:24},(_,i)=>Array.from({length:6},(_,j)=>{
+ const n=nvNouns[(i*3+j*3)%nvNouns.length];return [n[(i+j)%3===0?1:0],n[2]];
+})).flat());
+NOUN_REVIEW.splice(0,NOUN_REVIEW.length,...[
+ ['Care cuvânt este substantiv?','savantul',['sprinten','murmură']],
+ ['Care cuvânt este substantiv?','firimitura',['frivolă','îngăimă']],
+ ['Ce denumește „savantul”?','o ființă',['o acțiune','o însușire']],
+ ['Ce denumește „ploaia”?','un fenomen al naturii',['o acțiune','o însușire']],
+ ['Care este pluralul lui „dună”?','dune',['dună','dunelor']],
+ ['Care este pluralul lui „codru”?','codri',['codru','codrului']],
+ ['Ce număr are „huceaguri”?','plural',['singular','feminin']],
+ ['Ce număr are „firimitură”?','singular',['plural','masculin']],
+ ['Ce gen are „savant”?','masculin',['feminin','neutru']],
+ ['Ce gen are „luncă”?','feminin',['masculin','neutru']],
+ ['Ce gen are „huceag”?','neutru',['masculin','feminin']],
+ ['Ce gen are „undă”?','feminin',['neutru','masculin']],
+ ['Cum numeri „codru”?','un – doi',['un – două','o – două']],
+ ['Cum numeri „partizan”?','un – doi',['o – două','un – două']],
+ ['Cum numeri „dună”?','o – două',['un – doi','un – două']],
+ ['Cum numeri „bazin”?','un – două',['un – doi','o – două']],
+ ['Care cuvânt nu este substantiv?','sprinten',['savant','dună']],
+ ['Care cuvânt nu este substantiv?','murmură',['partizan','codru']],
+ ['Care este pluralul lui „firimitură”?','firimituri',['firimitură','firimiturii']],
+ ['Care este pluralul lui „savant”?','savanți',['savant','savantului']],
+ ['Ce număr are „undele”?','plural',['singular','neutru']],
+ ['Ce număr are „codrul”?','singular',['plural','feminin']],
+ ['Care cuvânt denumește un lucru?','bazin',['sprinten','murmură']],
+ ['Care cuvânt denumește o ființă?','partizan',['zburdalnic','îngăimă']]
+]);
+
+SPEECH_NUMBERS.splice(0,SPEECH_NUMBERS.length,...[
+ ['savant','un'],['savanți','doi'],['partizan','un'],['partizani','doi'],
+ ['codru','un'],['codri','doi'],['dună','o'],['dune','două'],
+ ['luncă','o'],['lunci','două'],['undă','o'],['unde','două'],
+ ['firimitură','o'],['firimituri','două'],['bazin','un'],['bazine','două'],
+ ['huceag','un'],['huceaguri','două'],['climă','o'],['clime','două'],
+ ['copil','un'],['copii','doi'],['caiet','un'],['caiete','două']
+]);
+SPEECH_COUNT.splice(0,SPEECH_COUNT.length,...Array.from({length:24},(_,i)=>{
+ const n=nvNouns[i%nvNouns.length], plural=i%2===1;
+ return [n[plural?1:0],plural?'plural':'singular'];
+}));
+SPEECH_ARTICULATED.splice(0,2,['savant','savanți','savanții'],['partizan','partizani','partizanii']);
+
 const speechOldRender=render;render=function(){if(route[0]==='llr'&&route[1]==='vorbire')return speechRender();return speechOldRender();};
 const speechOldLoad=loadProgress;loadProgress=function(){return route[0]==='llr'&&route[1]==='vorbire'&&route.length>3?{}:speechOldLoad();};
 const speechResolved=routeFromPath();if(JSON.stringify(speechResolved)!==JSON.stringify(route)){route=speechResolved;state=loadProgress();}render();
