@@ -1,15 +1,6 @@
 // Cuvinte și exerciții pentru vocabularul clasei.
 window.VOCAB_ADDITIONS = [
   {
-    "word": "răstimpuri",
-    "meaning": "perioade de timp",
-    "sentence": "În scurtele ___ dintre ore, copiii se odihneau.",
-    "answers": "răstimpuri",
-    "lesson": "Luni",
-    "addedAt": "2026-11-02T07:00:00+02:00",
-    "releaseAt": "2026-11-02T07:00:00+02:00"
-  },
-  {
     "word": "îndesat",
     "meaning": "îngrămădit",
     "sentence": "Fânul era ___ în căruță.",
@@ -22,15 +13,6 @@ window.VOCAB_ADDITIONS = [
     "bonusRhyme": "desenat"
   },
   {
-    "word": "cerdac",
-    "meaning": "galerie deschisă",
-    "sentence": "Bunica ne aștepta pe ___ .",
-    "answers": "cerdac",
-    "lesson": "Luni",
-    "addedAt": "2026-11-02T07:00:00+02:00",
-    "releaseAt": "2026-11-02T07:00:00+02:00"
-  },
-  {
     "word": "compasiune",
     "meaning": "milă",
     "sentence": "Am simțit ___ pentru cățelul rănit.",
@@ -41,18 +23,6 @@ window.VOCAB_ADDITIONS = [
     "opposite": "nepăsare",
     "bonusSimilar": "îndurare",
     "bonusRhyme": "minune"
-  },
-  {
-    "word": "ștrengăriță",
-    "meaning": "poznașă",
-    "sentence": "Fetița ___ pregătea o nouă năzbâtie.",
-    "answers": "ștrengăriță",
-    "lesson": "Miercuri",
-    "addedAt": "2026-11-04T07:00:00+02:00",
-    "releaseAt": "2026-11-04T07:00:00+02:00",
-    "opposite": "cuminte",
-    "bonusSimilar": "năzdrăvană",
-    "bonusRhyme": "furculiță"
   },
   {
     "word": "cristalină",
@@ -276,13 +246,20 @@ window.VOCAB_ADDITIONS = [
     "releaseAt": "2026-11-22T20:45:00+02:00"
   },
   {
-    "word": "buclucaș",
-    "meaning": "provoacă necazuri",
-    "sentence": "Un robinet ___ continua să picure.",
-    "answers": "buclucaș",
+    "word": "ștrengar / buclucaș",
+    "meaning": "poznaș, provoacă necazuri",
+    "sentence": "Copilul ___ a ascuns pălăria bunicului.",
+    "answers": "ștrengar|buclucaș",
     "lesson": "22 noiembrie",
     "addedAt": "2026-11-22T20:45:00+02:00",
-    "releaseAt": "2026-11-22T20:45:00+02:00"
+    "releaseAt": "2026-11-22T20:45:00+02:00",
+    "meaningAnswers": [
+      "poznaș",
+      "provoacă necazuri"
+    ],
+    "opposite": "cuminte",
+    "bonusSimilar": "neastâmpărat",
+    "bonusRhyme": "școlar"
   },
   {
     "word": "a clasifica",
@@ -318,28 +295,17 @@ window.VOCAB_ADDITIONS = [
     "releaseAt": "2026-11-25T10:27:00+02:00"
   },
   {
-    "word": "contaminată",
-    "meaning": "alterată, impură",
+    "word": "contaminată / alterată",
+    "meaning": "impură, stricată",
     "meaningAnswers": [
-      "alterată",
-      "impură"
+      "impură",
+      "stricată"
     ],
     "sentence": "Apa ___ nu este bună de băut.",
-    "answers": "contaminată",
+    "answers": "contaminată|alterată",
     "opposite": "curată",
     "bonusSimilar": "poluată",
     "bonusRhyme": "decorată",
-    "lesson": "27 noiembrie",
-    "addedAt": "2026-11-27T09:40:00+02:00"
-  },
-  {
-    "word": "alterată",
-    "meaning": "stricată",
-    "sentence": "Mâncarea ___ nu mai poate fi consumată.",
-    "answers": "alterată",
-    "opposite": "proaspătă",
-    "bonusSimilar": "degradată",
-    "bonusRhyme": "colorată",
     "lesson": "27 noiembrie",
     "addedAt": "2026-11-27T09:40:00+02:00"
   },
@@ -372,7 +338,7 @@ window.VOCAB_ADDITIONS = [
       "liniște",
       "calm"
     ],
-    "sentence": "Bunicul citea în ___, pe cerdacul casei.",
+    "sentence": "Bunicul citea în ___, lângă fereastră.",
     "answers": "tihnă",
     "opposite": "agitație",
     "bonusSimilar": "pace",

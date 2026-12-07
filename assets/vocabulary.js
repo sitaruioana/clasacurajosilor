@@ -122,7 +122,7 @@ function vocabModel() {
   return m;
 }
 // Familiar classroom words get a modest preference when repeats are needed.
-const vocabCommon = new Set(['opinie','sfios','vitală','bănuială','a isprăvi','a pomeni']);
+const vocabCommon = new Set(['sfios','bănuială','a isprăvi','a pomeni']);
 function vocabWeight(i) {
   const date=vocabDates.get(i)||Date.parse(VOCAB[i][4])||0;
   const familiar=vocabCommon.has(VOCAB[i][0])?2.5:1;
@@ -240,12 +240,12 @@ function vocabRenderGaps() {
 }
 const VOCAB_BONUS = {
   'tandră':['duioasă','salamandră'],
-  'înmiresmată':['aromată','înghețată'],
+  
   'a cuteza':['a avea curaj','a ateriza'],
   'impozant':['grandios','elefant'],
   'sfios':['rușinos','pufos'],
-  'vitală':['necesară','portocală','neesențială'],
-  'fertil':['productiv','crocodil'],
+  
+  
   'a pizmui':['a fi invidios','a chiui'],
   'a făgădui':['a-și da cuvântul','a găzdui'],
   'a consola':['a alina','a decola']
