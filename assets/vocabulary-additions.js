@@ -69,15 +69,6 @@ window.VOCAB_ADDITIONS = [
     "releaseAt": "2026-11-10T07:00:00+02:00"
   },
   {
-    "word": "huceag",
-    "meaning": "dumbravă",
-    "sentence": "Iepurele s-a ascuns într-un ___ .",
-    "answers": "huceag",
-    "lesson": "Marți",
-    "addedAt": "2026-11-10T07:00:00+02:00",
-    "releaseAt": "2026-11-10T07:00:00+02:00"
-  },
-  {
     "word": "undă",
     "meaning": "val",
     "sentence": "Pe lac s-a format o ___ mică.",
@@ -100,27 +91,6 @@ window.VOCAB_ADDITIONS = [
     "meaning": "șold",
     "sentence": "În schelet, oasele șoldurilor alcătuiesc ___ .",
     "answers": "bazinul",
-    "lesson": "16 noiembrie",
-    "addedAt": "2026-11-16T07:00:00+02:00",
-    "releaseAt": "2026-11-16T07:00:00+02:00"
-  },
-  {
-    "word": "savant",
-    "meaning": "cercetător",
-    "sentence": "Un ___ cercetează natura și caută răspunsuri.",
-    "answers": "savant",
-    "opposite": "neștiutor",
-    "bonusSimilar": "învățat",
-    "bonusRhyme": "elefant",
-    "lesson": "16 noiembrie",
-    "addedAt": "2026-11-16T07:00:00+02:00",
-    "releaseAt": "2026-11-16T07:00:00+02:00"
-  },
-  {
-    "word": "dună",
-    "meaning": "movilă de nisip",
-    "sentence": "Vântul a format o ___ în deșert.",
-    "answers": "dună",
     "lesson": "16 noiembrie",
     "addedAt": "2026-11-16T07:00:00+02:00",
     "releaseAt": "2026-11-16T07:00:00+02:00"
