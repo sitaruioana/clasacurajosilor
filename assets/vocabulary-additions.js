@@ -422,5 +422,13 @@ window.VOCAB_ADDITIONS = [
     "bonusRhyme": "potrivit",
     "lesson": "8 decembrie",
     "addedAt": "2026-12-08T11:00:00+02:00"
+  },
+  {
+    "word": "chelfăneală",
+    "meaning": "bătaie",
+    "sentence": "În poveste, personajul se temea să nu primească o ___.",
+    "answers": "chelfăneală",
+    "lesson": "8 decembrie",
+    "addedAt": "2026-12-08T19:00:00+02:00"
   }
 ];
