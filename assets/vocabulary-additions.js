@@ -411,5 +411,16 @@ window.VOCAB_ADDITIONS = [
     "bonusRhyme": "colorat",
     "lesson": "8 decembrie",
     "addedAt": "2026-12-08T07:03:00+02:00"
+  },
+  {
+    "word": "spilcuit",
+    "meaning": "foarte îngrijit",
+    "sentence": "Băiatul ___ și-a aranjat hainele înainte de spectacol.",
+    "answers": "spilcuit",
+    "opposite": "neîngrijit",
+    "bonusSimilar": "aranjat",
+    "bonusRhyme": "potrivit",
+    "lesson": "8 decembrie",
+    "addedAt": "2026-12-08T11:00:00+02:00"
   }
 ];
