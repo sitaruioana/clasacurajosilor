@@ -87,15 +87,6 @@ window.VOCAB_ADDITIONS = [
     "releaseAt": "2026-11-11T07:00:00+02:00"
   },
   {
-    "word": "bazin",
-    "meaning": "șold",
-    "sentence": "În schelet, oasele șoldurilor alcătuiesc ___ .",
-    "answers": "bazinul",
-    "lesson": "16 noiembrie",
-    "addedAt": "2026-11-16T07:00:00+02:00",
-    "releaseAt": "2026-11-16T07:00:00+02:00"
-  },
-  {
     "word": "etern",
     "meaning": "veșnic",
     "sentence": "În poveste, eroii căutau un izvor ___ al tinereții.",
@@ -127,15 +118,6 @@ window.VOCAB_ADDITIONS = [
     "opposite": "înalt și slab",
     "bonusSimilar": "scund și plinuț",
     "bonusRhyme": "busuioc",
-    "lesson": "17 noiembrie",
-    "addedAt": "2026-11-17T10:45:00+02:00",
-    "releaseAt": "2026-11-17T10:45:00+02:00"
-  },
-  {
-    "word": "climă",
-    "meaning": "vreme",
-    "sentence": "În deșert, ___ este foarte uscată.",
-    "answers": "climă",
     "lesson": "17 noiembrie",
     "addedAt": "2026-11-17T10:45:00+02:00",
     "releaseAt": "2026-11-17T10:45:00+02:00"
@@ -341,7 +323,7 @@ window.VOCAB_ADDITIONS = [
   {
     "word": "meticulos",
     "meaning": "atent la detalii",
-    "sentence": "Savantul ___ a cercetat fiecare detaliu.",
+    "sentence": "Copilul ___ a cercetat fiecare detaliu.",
     "answers": "meticulos",
     "opposite": "neglijent",
     "bonusSimilar": "riguros",
@@ -367,5 +349,67 @@ window.VOCAB_ADDITIONS = [
     "answers": "firimitură",
     "lesson": "7 decembrie",
     "addedAt": "2026-12-07T11:02:00+02:00"
+  },
+  {
+    "word": "cu certitudine",
+    "meaning": "cu siguranță",
+    "sentence": "El știa ___ că prietenul său va veni.",
+    "answers": "cu certitudine",
+    "lesson": "8 decembrie",
+    "addedAt": "2026-12-08T07:00:00+02:00",
+    "bonusContrast": {
+      "question": "când nu ești sigur",
+      "correct": "cu îndoială",
+      "distractors": [
+        "cu siguranță",
+        "fără îndoială",
+        "pe neașteptate"
+      ]
+    }
+  },
+  {
+    "word": "se strecura",
+    "meaning": "se furișa",
+    "sentence": "Pisica ___ pe lângă gard, fără zgomot.",
+    "answers": "se strecura",
+    "lesson": "8 decembrie",
+    "addedAt": "2026-12-08T07:01:00+02:00",
+    "bonusContrast": {
+      "question": "când se mișca pe ascuns",
+      "correct": "se deplasa la vedere",
+      "distractors": [
+        "se furișa",
+        "se ascundea",
+        "se deplasa pe ascuns"
+      ]
+    }
+  },
+  {
+    "word": "se înfiora",
+    "meaning": "se speria",
+    "sentence": "Fetița ___ când auzea zgomote în întuneric.",
+    "answers": "se înfiora",
+    "lesson": "8 decembrie",
+    "addedAt": "2026-12-08T07:02:00+02:00",
+    "bonusContrast": {
+      "question": "când se speria",
+      "correct": "se liniștea",
+      "distractors": [
+        "se speria",
+        "tremura",
+        "se îngrozea"
+      ]
+    }
+  },
+  {
+    "word": "sofisticat",
+    "meaning": "complicat",
+    "sentence": "Mecanismul ___ avea multe piese mici.",
+    "answers": "sofisticat",
+    "opposite": "simplu",
+    "bonusSimilar": "complex",
+    "bonusRhyme": "colorat",
+    "lesson": "8 decembrie",
+    "addedAt": "2026-12-08T07:03:00+02:00"
   }
 ];
