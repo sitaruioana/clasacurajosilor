@@ -169,7 +169,7 @@ window.VOCAB_ADDITIONS = [
   },
   {
     "word": "îngăimă",
-    "meaning": "se fâstâcește",
+    "meaning": "rostește neclar",
     "sentence": "Copleșit de emoții, băiatul ___ un răspuns.",
     "answers": "îngăimă",
     "lesson": "22 noiembrie",
@@ -198,16 +198,15 @@ window.VOCAB_ADDITIONS = [
     "releaseAt": "2026-11-22T20:45:00+02:00"
   },
   {
-    "word": "ștrengar / buclucaș",
-    "meaning": "poznaș, provoacă necazuri",
+    "word": "ștrengar",
+    "meaning": "buclucaș",
     "sentence": "Copilul ___ a ascuns pălăria bunicului.",
     "answers": "ștrengar|buclucaș",
     "lesson": "22 noiembrie",
     "addedAt": "2026-11-22T20:45:00+02:00",
     "releaseAt": "2026-11-22T20:45:00+02:00",
     "meaningAnswers": [
-      "poznaș",
-      "provoacă necazuri"
+      "buclucaș"
     ],
     "opposite": "cuminte",
     "bonusSimilar": "neastâmpărat",
@@ -236,22 +235,21 @@ window.VOCAB_ADDITIONS = [
   },
   {
     "word": "partizan",
-    "meaning": "partener",
+    "meaning": "susținător",
     "sentence": "El era ___ al echipei și o susținea cu entuziasm.",
     "answers": "partizan",
     "opposite": "adversar",
-    "bonusSimilar": "susținător",
+    "bonusSimilar": "adept",
     "bonusRhyme": "marțipan",
     "lesson": "25 noiembrie",
     "addedAt": "2026-11-25T10:27:00+02:00",
     "releaseAt": "2026-11-25T10:27:00+02:00"
   },
   {
-    "word": "contaminată / alterată",
-    "meaning": "impură, stricată",
+    "word": "contaminată",
+    "meaning": "alterată",
     "meaningAnswers": [
-      "impură",
-      "stricată"
+      "alterată"
     ],
     "sentence": "Apa ___ nu este bună de băut.",
     "answers": "contaminată|alterată",
