@@ -13,7 +13,7 @@ function artRender(id){if(!id)return view(`<div class="hero"><h2>🎨 Arte</h2><
 const HOLIDAY_RESOURCES=[{
   title:'Tema facultativă – Matematică',
   description:'Recapitulare generală: calcul, vocabular matematic și probleme cu Pippi Șosețica.',
-  file:'assets/resurse-vacanta/Tema_facultativa_Matematica_Vacanta_Craciun.pdf',
+  file:'assets/resurse-vacanta/Tema_facultativa_Matematica_Vacanta_Craciun.pdf?v=20261211-resurse-vacanta-r2',
   download:'Tema facultativa Matematica Vacanta Craciun.pdf',
   pages:18
 }];
