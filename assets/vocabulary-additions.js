@@ -439,5 +439,16 @@ window.VOCAB_ADDITIONS = [
     "bonusRhyme": "curios",
     "lesson": "15 decembrie",
     "addedAt": "2026-12-15T21:16:00+02:00"
+  },
+  {
+    "word": "minciuni gogonate",
+    "meaning": "minciuni exagerate",
+    "sentence": "Personajul a scornit ___ ca să îi impresioneze pe ceilalți.",
+    "answers": "minciuni gogonate",
+    "opposite": "adevăruri",
+    "bonusSimilar": "neadevăruri exagerate",
+    "bonusRhyme": "creioane colorate",
+    "lesson": "15 decembrie",
+    "addedAt": "2026-12-15T21:27:00+02:00"
   }
 ];
