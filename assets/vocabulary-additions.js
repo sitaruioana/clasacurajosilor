@@ -428,5 +428,16 @@ window.VOCAB_ADDITIONS = [
     "answers": "chelfăneală",
     "lesson": "8 decembrie",
     "addedAt": "2026-12-08T19:00:00+02:00"
+  },
+  {
+    "word": "zgrunțuros",
+    "meaning": "aspru",
+    "sentence": "Trunchiul copacului era ___ la atingere.",
+    "answers": "zgrunțuros",
+    "opposite": "neted",
+    "bonusSimilar": "rugos",
+    "bonusRhyme": "curios",
+    "lesson": "15 decembrie",
+    "addedAt": "2026-12-15T21:16:00+02:00"
   }
 ];
